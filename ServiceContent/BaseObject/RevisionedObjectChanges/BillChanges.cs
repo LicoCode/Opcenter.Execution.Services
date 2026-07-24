@@ -1,0 +1,9 @@
+namespace Opcenter.Execution.Services.ServiceContent
+{
+    ///    @Description The idea behind a Bill is that manufactured products are built using  an enumerated, and well defined list of raw materials and sub-assemblies. These are called Material Lists. A Bill CDO allows a collection of Material Lists to be created.
+    ///    @Source Siemens Opcenter Execution
+    ///    @author lichong
+    public abstract class BillChanges : RevisionedObjectChanges
+    {
+    }
+}

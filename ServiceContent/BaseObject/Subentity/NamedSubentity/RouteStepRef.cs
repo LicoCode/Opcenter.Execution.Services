@@ -1,0 +1,10 @@
+namespace Opcenter.Execution.Services.ServiceContent
+{
+    ///    @Description A step in an ERPRoute, which is the closest ERP concept to an InSite workflow.  ERP Route Steps are usually defined at a more summarized level than InSite workflow steps.
+    ///    @Source Siemens Opcenter Execution
+    ///    @author lichong
+    public class RouteStepRef : NamedSubentity
+    {
+        public RouteStepRef(string Name) : base(Name){}
+    }
+}

@@ -1,0 +1,11 @@
+namespace Opcenter.Execution.Services.ServiceContent
+{
+    ///    @Description ERP Routes are the closest ERP concept to an InSite workflow.  The ERPRoute object in InSite is meant to be a miiror of the route definitions in the ERP, where the definition stored in the ERP is the "master" and the InSite ERPRoute is populated via LiveConnect.  The ERPRoute is used to be able to relate InSite Moves and ComponentIssues to the ERPStep where the transaction occurred.  Steps in an ERP route are usually defined at a more summarized level than is true for steps in an InSite workflow.
+    ///    @Source Siemens Opcenter Execution
+    ///    @author lichong
+    public class ERPRouteChanges : RevisionedObjectChanges
+    {
+        public ICollection<RouteStepChanges>? RouteSteps { get; set; }
+
+    }
+}

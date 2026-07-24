@@ -1,0 +1,5 @@
+CLF::container = JsonGetString(, InputData, "container");
+CLF::qty = JsonGetInt(, InputData, "qty");
+CLF::out = JsonSetString(, "{}", "container", CLF::container);
+CLF::out = JsonSetInt(, CLF::out, "qty", CLF::qty);
+setfieldex(CLF::out, OutputData);

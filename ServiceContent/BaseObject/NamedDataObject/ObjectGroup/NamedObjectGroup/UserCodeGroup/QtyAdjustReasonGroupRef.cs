@@ -1,0 +1,10 @@
+namespace Opcenter.Execution.Services.ServiceContent
+{
+    ///    @Description A User Code Object Group that represents a group of Quantity Adjust Reasons.
+    ///    @Source Siemens Opcenter Execution
+    ///    @author lichong
+    public class QtyAdjustReasonGroupRef : UserCodeGroupRef
+    {
+        public QtyAdjustReasonGroupRef(string Name) : base(Name){}
+    }
+}

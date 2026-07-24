@@ -1,0 +1,59 @@
+// InputData JSON 示例：
+// {
+//   "containers":["LOT_001","LOT_002","LOT_003"],
+//   "qty":10, "level":"Lot", "owner":"...", "startReason":"...",
+//   "product":"...", "productRev":"1", "mfgOrder":"...", "uom":"EA",
+//   "workflow":"...", "workflowRev":"1", "factory":"...",
+//   "resource":"...", "path":"..."
+// }
+
+CLF::containers = JsonGetArray(, InputData, "containers");
+CLF::qty = JsonGetDouble(, InputData, "qty");
+CLF::level = JsonGetString(, InputData, "level");
+CLF::owner = JsonGetString(, InputData, "owner");
+CLF::startReason = JsonGetString(, InputData, "startReason");
+CLF::product = JsonGetString(, InputData, "product");
+CLF::productRev = JsonGetString(, InputData, "productRev");
+CLF::mfgOrder = JsonGetString(, InputData, "mfgOrder");
+CLF::uom = JsonGetString(, InputData, "uom");
+CLF::workflow = JsonGetString(, InputData, "workflow");
+CLF::workflowRev = JsonGetString(, InputData, "workflowRev");
+CLF::factory = JsonGetString(, InputData, "factory");
+CLF::resource = JsonGetString(, InputData, "resource");
+CLF::path = JsonGetString(, InputData, "path");
+
+CLF::done = 0;
+
+ForEach(CLF::container, CLF::containers) {
+    // ---- Start ----
+    CreateCDO("Start", true, true, CLF::Start);
+    setfieldex(CLF::container, CLF::Start.Details.ContainerName);
+    setfieldex(CLF::qty, CLF::Start.Details.Qty);
+    setfieldex(GetNamedObject(CLF::level, "ContainerLevel"), CLF::Start.Details.Level);
+    setfieldex(GetNamedObject(CLF::owner, "Owner"), CLF::Start.Details.Owner);
+    setfieldex(GetNamedObject(CLF::startReason, "StartReason"), CLF::Start.Details.StartReason);
+    setfieldex(GetRevisionedObject(CLF::product, CLF::productRev, "Product"), CLF::Start.Details.Product);
+    setfieldex(GetNamedObject(CLF::mfgOrder, "MfgOrder"), CLF::Start.Details.MfgOrder);
+    setfieldex(GetNamedObject(CLF::uom, "UOM"), CLF::Start.Details.UOM);
+    setfieldex(GetRevisionedObject(CLF::workflow, CLF::workflowRev, "Workflow"), CLF::Start.CurrentStatusDetails.Workflow);
+    setfieldex(GetNamedObject(CLF::factory, "Factory"), CLF::Start.Factory);
+    ExecuteService(CLF::Start);
+
+    setfieldex(CLF::Start.Container, CLF::con);
+
+    // ---- MoveStd ----
+    CreateCDO("MoveStd", false, false, MoveStd);
+    setfieldex(CLF::con, MoveStd.Container);
+    if (CLF::resource) {
+        setfieldex(GetNamedObject(CLF::resource, "Resource"), MoveStd.Resource);
+    }
+    if (CLF::path) {
+        setfieldex(CLF::path, MoveStd.Path);
+    }
+    ExecuteService(MoveStd);
+
+    CLF::done = CLF::done + 1;
+}
+
+CLF::out = JsonSetInt(, "{}", "count", CLF::done);
+setfieldex(CLF::out, OutputData);

@@ -1,0 +1,12 @@
+# Camstar CDO / ServiceContent 命名与外部模型对齐，不按 .NET 命名规则改名。
+[ServiceContent/**/*.cs]
+dotnet_diagnostic.CA1711.severity = none
+dotnet_diagnostic.CA1720.severity = none
+
+[Client/OpcenterExModels.cs]
+dotnet_diagnostic.CA1711.severity = none
+dotnet_diagnostic.CA1720.severity = none
+
+# 对外 API 保留 Ex 后缀（Camstar SelectionValuesEx 约定）
+[Client/IOpcenterExServiceClient.cs]
+dotnet_diagnostic.CA1711.severity = none
