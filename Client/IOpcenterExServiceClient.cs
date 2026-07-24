@@ -36,7 +36,7 @@ namespace Opcenter.Execution.Services.Client
         OpcenterExResult Defect(string container, List<DefectInfo> defectInfos);
         OpcenterExResult Close(string container, string? changeStatusReason = null, ContainerStatusEnum? status = null);
         OpcenterExResult Open(string container, string? changeStatusReason = null, bool? includeChildren = null, ContainerStatusEnum? status = null);
-        OpcenterExResult ExecuteAny(string? businessRule = null, string? inputData = null, string? script = null, string? serviceName = null);
+        OpcenterExResult ExecuteAny(string script , string? inputData = null, string? serviceName = null, string? businessRule = null);
         OpcenterExResult CreateWorkflow(WorkflowMaintInfo request);
     }
 }

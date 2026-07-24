@@ -1,7 +1,7 @@
 namespace Opcenter.Execution.Services.ServiceContent
 {
     ///    @Description This CDO holds the changes that are being made to the Object until the user decides to make them permanent.
-    ///    @Source Siemens Opcenter Execution
+    ///    @notice This wrapper relies on Siemens Opcenter Execution runtime environment. Do not use without valid Opcenter license.
     ///    @author lichong
     public abstract class NamedDataObjectChanges : BaseObject
     {

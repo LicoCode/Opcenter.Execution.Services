@@ -1,7 +1,7 @@
 namespace Opcenter.Execution.Services.ServiceContent
 {
     ///    @Description The workflow maintenance is used to modify a workflow and its steps, paths, path selectors and other sub entities.
-    ///    @Source Siemens Opcenter Execution
+    ///    @notice This wrapper relies on Siemens Opcenter Execution runtime environment. Do not use without valid Opcenter license.
     ///    @author lichong
     public class WorkflowMaint : BusinessProcessWorkflowMaint
     {

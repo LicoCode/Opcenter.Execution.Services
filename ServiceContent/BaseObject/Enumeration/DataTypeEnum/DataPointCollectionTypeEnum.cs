@@ -1,7 +1,7 @@
 namespace Opcenter.Execution.Services.ServiceContent
 {
     ///    @Description The Data Point Collection data type:1	Integer4	String6	TimeStamp7	Boolean9	Decimal
-    ///    @Source Siemens Opcenter Execution
+    ///    @notice This wrapper relies on Siemens Opcenter Execution runtime environment. Do not use without valid Opcenter license.
     ///    @author lichong
     public enum DataPointCollectionTypeEnum
     {

@@ -1184,21 +1184,20 @@ namespace Opcenter.Execution.Services.Client
         /// <summary>
         /// 执行业务规则（ExecuteAny）。成功时 <see cref="OpcenterExResult.Data"/> 为 OutputData。
         /// </summary>
-        /// <param name="businessRule">业务规则名称（可选；与 script 二选一或同时提供）</param>
-        /// <param name="inputData">输入数据（可选）</param>
-        /// <param name="script">脚本（可选）</param>
-        /// <param name="serviceName">服务名称（可选）</param>
+        /// <param name="script">脚本名称</param>
+        /// <param name="inputData">输入数据（可选，JSON 字符串）</param>
+        /// <param name="serviceName">服务名称（可选，默认 "ExecuteAny"）</param>
+        /// <param name="businessRule">业务规则名称（可选，默认 "ExecuteAny"）</param>
         /// <returns>返回结果；Data 为 OutputData 字符串</returns>
-        public OpcenterExResult ExecuteAny(string? businessRule = null, string? inputData = null, string? script = null, string? serviceName = null)
+        public OpcenterExResult ExecuteAny(string script, string? inputData = null, string? serviceName = null, string? businessRule = null)
         {
             var executeAny = new ExecuteAny
             {
-                InputData = inputData,
+                InputData = inputData ?? "{}",
                 Script = script,
-                ServiceName = serviceName
+                ServiceName = serviceName ?? "ExecuteAny"
             };
-            if (!string.IsNullOrEmpty(businessRule))
-                executeAny.ExecuteBusinessRule = new BusinessRuleRef(businessRule);
+            executeAny.ExecuteBusinessRule = new BusinessRuleRef(businessRule ?? "ExecuteAny");
             return Submit(executeAny);
         }
 

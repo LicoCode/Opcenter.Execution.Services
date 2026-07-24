@@ -6,7 +6,7 @@
 
 - **赋值目标在右**：`setfieldex(源, 目标);`
 - **UserFunctions / OCX**：首参 `ClassName` 用空占位走默认 → `JsonGetString(, json, "path")`；勿用 `null` / `""` / 省略。
-- **脚本加载**：`ScriptLoader.Load("Name")` → 嵌入资源 `ExecuteAnyCLF/Scripts/*.clf`。
+- **脚本加载**：`ScriptLoader.Load("Name")` 或 `Load("Name.clf")` → 嵌入资源 `ExecuteAnyCLF/Scripts/*.clf`。
 
 ---
 

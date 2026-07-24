@@ -13,8 +13,10 @@ public static class ScriptLoader
         new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// 按脚本名加载（不含扩展名），例如 <c>JsonEcho</c>。首次读取后缓存。
+    /// 按脚本名加载嵌入资源，例如 <c>JsonEcho</c> 或 <c>JsonEcho.clf</c>；首次读取后缓存。
     /// </summary>
+    /// <param name="scriptName">脚本名，可带或不带 <c>.clf</c> 扩展名。</param>
+    /// <returns>脚本文本（已 Trim）。</returns>
     public static string Load(string scriptName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(scriptName);
@@ -37,10 +39,15 @@ public static class ScriptLoader
             .ToArray();
     }
 
+    /// <summary>
+    /// 去掉可选的 <c>.clf</c> 后缀，统一缓存键与资源名。
+    /// </summary>
+    /// <param name="scriptName">原始脚本名。</param>
+    /// <returns>不含扩展名的脚本名。</returns>
     private static string NormalizeName(string scriptName)
     {
         return scriptName.EndsWith(".clf", StringComparison.OrdinalIgnoreCase)
-            ? scriptName[..4]
+            ? scriptName[..^4]
             : scriptName;
     }
 
